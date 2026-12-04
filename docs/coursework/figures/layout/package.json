@@ -1,0 +1,8 @@
+{
+  "name": "masso-coursework-layout",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "elkjs": "0.12.2"
+  }
+}
