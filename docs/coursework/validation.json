@@ -51,5 +51,7 @@
     40
   ],
   "unchanged_figures_from_previous_layout": 18,
-  "source_diagram_cells_verified": 1627
+  "source_diagram_cells_verified": 1627,
+  "orthogonal_connectors_checked": 409,
+  "figure_text_objects_checked": 1074
 }
