@@ -9,7 +9,7 @@
           <mxGeometry x="323.000" y="157.000" width="111.000" height="117.000" as="geometry" />
         </mxCell>
         <mxCell id="x_1" value="" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
-          <mxGeometry x="0.000" y="27.000" width="17.000" height="28.000" as="geometry" />
+          <mxGeometry x="1.500" y="27.000" width="14.000" height="28.000" as="geometry" />
         </mxCell>
         <mxCell id="p0" value="&lt;b&gt;&lt;span&gt;Обучающийся&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Пользователь]&lt;/span&gt;&lt;br&gt;&lt;span&gt;Проходит сценарии трёх видов, запрашивает подсказки и самопроверку, читает теорию&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=10.3;labelBackgroundColor=none;" vertex="1" parent="1">
           <mxGeometry x="20.000" y="3.000" width="161.000" height="76.000" as="geometry" />
@@ -26,7 +26,7 @@
           <mxGeometry x="183.083" y="1.316" width="131.835" height="29.368" as="geometry" />
         </mxCell>
         <mxCell id="x_4" value="" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
-          <mxGeometry x="0.000" y="116.000" width="17.000" height="28.000" as="geometry" />
+          <mxGeometry x="1.500" y="116.000" width="14.000" height="28.000" as="geometry" />
         </mxCell>
         <mxCell id="p1" value="&lt;b&gt;&lt;span&gt;Преподаватель&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Пользователь]&lt;/span&gt;&lt;br&gt;&lt;span&gt;Назначает сценарии, анализирует цифровой след, корректирует оценки, выгружает отчёты&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=10.3;labelBackgroundColor=none;" vertex="1" parent="1">
           <mxGeometry x="20.000" y="92.000" width="161.000" height="76.000" as="geometry" />
@@ -43,7 +43,7 @@
           <mxGeometry x="187.513" y="90.316" width="112.975" height="29.368" as="geometry" />
         </mxCell>
         <mxCell id="x_7" value="" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
-          <mxGeometry x="0.000" y="205.000" width="17.000" height="28.000" as="geometry" />
+          <mxGeometry x="1.500" y="205.000" width="14.000" height="28.000" as="geometry" />
         </mxCell>
         <mxCell id="p2" value="&lt;b&gt;&lt;span&gt;Методист&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Пользователь]&lt;/span&gt;&lt;br&gt;&lt;span&gt;Ведёт домены, граф компетенций с теорией, целевые уровни и шаблоны сценариев&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=10.3;labelBackgroundColor=none;" vertex="1" parent="1">
           <mxGeometry x="20.000" y="181.000" width="161.000" height="76.000" as="geometry" />
@@ -60,7 +60,7 @@
           <mxGeometry x="194.447" y="179.316" width="90.107" height="29.368" as="geometry" />
         </mxCell>
         <mxCell id="x_10" value="" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
-          <mxGeometry x="0.000" y="294.000" width="17.000" height="28.000" as="geometry" />
+          <mxGeometry x="1.500" y="294.000" width="14.000" height="28.000" as="geometry" />
         </mxCell>
         <mxCell id="p3" value="&lt;b&gt;&lt;span&gt;Администратор&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Пользователь]&lt;/span&gt;&lt;br&gt;&lt;span&gt;Управляет пользователями и ролями, режимом LLM и профилями песочниц&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=10.3;labelBackgroundColor=none;" vertex="1" parent="1">
           <mxGeometry x="20.000" y="270.000" width="161.000" height="76.000" as="geometry" />
@@ -77,7 +77,7 @@
           <mxGeometry x="184.123" y="274.908" width="119.754" height="16.184" as="geometry" />
         </mxCell>
         <mxCell id="x_13" value="" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
-          <mxGeometry x="0.000" y="383.000" width="17.000" height="28.000" as="geometry" />
+          <mxGeometry x="1.500" y="383.000" width="14.000" height="28.000" as="geometry" />
         </mxCell>
         <mxCell id="p4" value="&lt;b&gt;&lt;span&gt;Системный администратор&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Пользователь]&lt;/span&gt;&lt;br&gt;&lt;span&gt;Следит за состоянием стенда, учебными средами, аудитом и событиями безопасности&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=10.3;labelBackgroundColor=none;" vertex="1" parent="1">
           <mxGeometry x="20.000" y="359.000" width="161.000" height="76.000" as="geometry" />

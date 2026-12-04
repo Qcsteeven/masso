@@ -6,7 +6,7 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="x_1" value="" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1;align=center;verticalAlign=middle;spacing=4;dashed=1;dashPattern=4 3;arcSize=2;" vertex="1" parent="1">
-          <mxGeometry x="0.000" y="0.000" width="740.000" height="159.664" as="geometry" />
+          <mxGeometry x="0.000" y="-10.000" width="740.000" height="169.664" as="geometry" />
         </mxCell>
         <mxCell id="x_2" value="ScenarioAgent [Компонент: граф LangGraph, app/scenario_agent/graph.py]" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
           <mxGeometry x="28.602" y="135.214" width="252.012" height="13.240" as="geometry" />
@@ -17,7 +17,7 @@
         <mxCell id="sp" value="&lt;b&gt;select_params&lt;/b&gt;&lt;br&gt;&lt;span&gt;параметры по seed; пул инцидентов (incidents_pick); вариант задачи на код&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;arcSize=14;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=8;labelBackgroundColor=none;" vertex="1" parent="1">
           <mxGeometry x="30.701" y="21.053" width="100.103" height="76.354" as="geometry" />
         </mxCell>
-        <mxCell id="gl" value="&lt;b&gt;generate_legend&lt;/b&gt;&lt;br&gt;&lt;span&gt;легенда по брифу шаблона → LLM Gateway; без LLM — утверждённый вариант&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;arcSize=14;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=8;labelBackgroundColor=none;" vertex="1" parent="1">
+        <mxCell id="gl" value="&lt;b&gt;generate_legend&lt;/b&gt;&lt;br&gt;&lt;span&gt;легенда по брифу шаблона → LLM Gateway; без LLM — утверждённый вариант&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;arcSize=14;spacing=0;whiteSpace=wrap;spacingLeft=3;spacingRight=3;fontSize=8;labelBackgroundColor=none;" vertex="1" parent="1">
           <mxGeometry x="147.062" y="24.053" width="92.103" height="73.354" as="geometry" />
         </mxCell>
         <mxCell id="as" value="&lt;b&gt;assemble_spec&lt;/b&gt;&lt;br&gt;&lt;span&gt;сборка спецификации варианта&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;arcSize=14;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=8;labelBackgroundColor=none;" vertex="1" parent="1">
@@ -93,13 +93,13 @@
           <mxGeometry x="160.488" y="0.641" width="193.973" height="13.240" as="geometry" />
         </mxCell>
         <mxCell id="x_18" value="Порог сходства 0.90 считается среди прошлых&lt;br&gt;запусков того же шаблона у того же обучающегося;&lt;br&gt;результат сохраняется в scenario_runs." style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=2;fontSize=8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="482.205" y="126.640" width="181.590" height="33.720" as="geometry" />
+          <mxGeometry x="472.205" y="124.606" width="181.590" height="33.720" as="geometry" />
         </mxCell>
         <mxCell id="x_19" value="" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1;align=center;verticalAlign=middle;spacing=4;dashed=1;dashPattern=4 3;arcSize=2;" vertex="1" parent="1">
           <mxGeometry x="0.000" y="180.266" width="740.000" height="149.363" as="geometry" />
         </mxCell>
-        <mxCell id="x_20" value="AssessmentAgent&lt;br&gt;[Компонент: граф&lt;br&gt;LangGraph,&lt;br&gt;app/assessment_agent/graph.py]" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="594.405" y="269.531" width="107.750" height="43.960" as="geometry" />
+        <mxCell id="x_20" value="AssessmentAgent [Компонент: граф LangGraph, app/assessment_agent/graph.py]" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
+          <mxGeometry x="448.259" y="311.678" width="270.699" height="13.240" as="geometry" />
         </mxCell>
         <mxCell id="a0" value="" style="ellipse;html=1;strokeColor=#000000;fillColor=#000000;aspect=fixed;" vertex="1" parent="1">
           <mxGeometry x="3.629" y="222.806" width="7.629" height="7.629" as="geometry" />
@@ -168,10 +168,10 @@
           <mxGeometry x="262.196" y="350.683" width="126.876" height="68.505" as="geometry" />
         </mxCell>
         <mxCell id="loc" value="&lt;b&gt;&lt;span&gt;local&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[провайдер, приоритет 2]&lt;/span&gt;&lt;br&gt;&lt;span&gt;Ollama или иной локальный OpenAI-совместимый сервер [HTTP]&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;dashed=1;dashPattern=4 3;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=8;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="427.216" y="350.683" width="125.876" height="68.505" as="geometry" />
+          <mxGeometry x="440.216" y="350.683" width="125.876" height="68.505" as="geometry" />
         </mxCell>
         <mxCell id="tpl" value="&lt;b&gt;&lt;span&gt;template&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[приоритет 3, без LLM]&lt;/span&gt;&lt;br&gt;&lt;span&gt;утверждённые варианты легенд, лестница подсказок&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;dashed=1;dashPattern=4 3;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=8;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="591.237" y="350.683" width="140.876" height="68.505" as="geometry" />
+          <mxGeometry x="617.237" y="350.683" width="140.876" height="68.505" as="geometry" />
         </mxCell>
         <mxCell id="x_31" value="" style="html=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;endSize=4.2;startSize=4.2;strokeWidth=0.75;exitX=1.0;exitY=0.3333;exitPerimeter=0;entryX=0.0;entryY=0.46345753;entryPerimeter=0;edgeStyle=none;rounded=0;curved=0;" edge="1" parent="1" source="gw" target="ext">
           <mxGeometry relative="1" as="geometry" />
@@ -182,17 +182,17 @@
         <mxCell id="x_33" value="" style="html=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;endSize=4.2;startSize=4.2;strokeWidth=0.75;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;edgeStyle=none;rounded=0;curved=0;" edge="1" parent="1" source="ext" target="loc">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="x_34" value="ошибка&lt;br&gt;или&lt;br&gt;недоступен" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="359.946" y="315.394" width="43.062" height="33.720" as="geometry" />
+        <mxCell id="x_34" value="ошибка или&lt;br&gt;недоступен" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
+          <mxGeometry x="391.748" y="355.260" width="44.504" height="23.480" as="geometry" />
         </mxCell>
         <mxCell id="x_35" value="" style="html=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;endSize=4.2;startSize=4.2;strokeWidth=0.75;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;edgeStyle=none;rounded=0;curved=0;" edge="1" parent="1" source="loc" target="tpl">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="x_36" value="ошибка&lt;br&gt;или&lt;br&gt;недоступен" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="523.967" y="315.394" width="43.062" height="33.720" as="geometry" />
+        <mxCell id="x_36" value="ошибка или&lt;br&gt;недоступен" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
+          <mxGeometry x="567.748" y="355.260" width="44.504" height="23.480" as="geometry" />
         </mxCell>
         <mxCell id="x_37" value="Режим генерации задаёт администратор (llm_settings.generation_mode): external — цепочка external → local → template; local — local → template;&lt;br&gt;template — только шаблонный путь. ScenarioAgent вызывает LLM Gateway из узлов generate_legend и dedup." style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=2;fontSize=8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="235.863" y="422.429" width="498.398" height="23.480" as="geometry" />
+          <mxGeometry x="236.301" y="425.760" width="498.398" height="23.480" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

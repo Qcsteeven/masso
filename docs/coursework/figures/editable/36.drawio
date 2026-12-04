@@ -6,16 +6,16 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="x_1" value="" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1;align=center;verticalAlign=middle;spacing=4;dashed=1;dashPattern=4 3;arcSize=2;" vertex="1" parent="1">
-          <mxGeometry x="114.433" y="0.000" width="480.619" height="368.586" as="geometry" />
+          <mxGeometry x="108.433" y="0.000" width="502.619" height="368.586" as="geometry" />
         </mxCell>
         <mxCell id="x_2" value="МАССО [Программная система]" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=8.5;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
           <mxGeometry x="344.223" y="347.055" width="122.954" height="13.880" as="geometry" />
         </mxCell>
         <mxCell id="x_3" value="" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
-          <mxGeometry x="32.041" y="8.990" width="12.206" height="20.677" as="geometry" />
+          <mxGeometry x="-4.355" y="-1.535" width="14.000" height="28.000" as="geometry" />
         </mxCell>
         <mxCell id="users" value="&lt;b&gt;&lt;span&gt;Пользователи&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Пользователь]&lt;/span&gt;&lt;br&gt;&lt;span&gt;обучающийся, преподаватель, методист, администратор, системный администратор&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=8.5;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="-1.000" y="30.465" width="83.289" height="85.939" as="geometry" />
+          <mxGeometry x="-39.000" y="30.465" width="83.289" height="85.939" as="geometry" />
         </mxCell>
         <mxCell id="fe" value="&lt;b&gt;&lt;span&gt;Frontend&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Контейнер: nginx 1.27; React 19, TypeScript, Vite]&lt;/span&gt;&lt;br&gt;&lt;span&gt;SPA ролей, веб-терминал xterm.js, редактор кода CodeMirror 6; прокси /api, /ws, /metrics&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=8.5;labelBackgroundColor=none;" vertex="1" parent="1">
           <mxGeometry x="116.691" y="11.970" width="143.691" height="92.929" as="geometry" />
@@ -36,13 +36,13 @@
           <mxGeometry x="488.505" y="164.303" width="106.289" height="93.424" as="geometry" />
         </mxCell>
         <mxCell id="giga" value="&lt;b&gt;&lt;span&gt;GigaChat API&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Внешняя система]&lt;/span&gt;&lt;br&gt;&lt;span&gt;облачная модель Сбера&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;dashed=1;dashPattern=4 3;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=8.5;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="624.567" y="11.970" width="116.433" height="88.434" as="geometry" />
+          <mxGeometry x="670.567" y="11.970" width="116.433" height="88.434" as="geometry" />
         </mxCell>
         <mxCell id="oai" value="&lt;b&gt;&lt;span&gt;Внешний LLM-провайдер&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Внешняя система, опционально]&lt;/span&gt;&lt;br&gt;&lt;span&gt;иной OpenAI-совместимый API&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;dashed=1;dashPattern=4 3;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=8.5;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="610.567" y="103.879" width="130.433" height="72.939" as="geometry" />
+          <mxGeometry x="656.567" y="103.879" width="130.433" height="72.939" as="geometry" />
         </mxCell>
         <mxCell id="mon" value="&lt;b&gt;&lt;span&gt;Система мониторинга&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Внешняя система, опционально]&lt;/span&gt;&lt;br&gt;&lt;span&gt;мониторинг организации&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;dashed=1;dashPattern=4 3;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=8.5;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="610.567" y="254.697" width="130.433" height="83.939" as="geometry" />
+          <mxGeometry x="656.567" y="254.697" width="130.433" height="83.939" as="geometry" />
         </mxCell>
         <mxCell id="dock" value="&lt;b&gt;&lt;span&gt;Docker Engine&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Внешняя система: сервис ОС стенда]&lt;/span&gt;&lt;br&gt;&lt;span&gt;API контейнеров (/var/run/docker.sock)&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;dashed=1;dashPattern=4 3;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=8.5;labelBackgroundColor=none;" vertex="1" parent="1">
           <mxGeometry x="114.691" y="380.556" width="159.691" height="65.444" as="geometry" />
@@ -51,7 +51,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="x_5" value="HTTPS/WSS" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=8.5;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="58.973" y="12.687" width="49.816" height="13.880" as="geometry" />
+          <mxGeometry x="47.289" y="56.955" width="49.816" height="13.880" as="geometry" />
         </mxCell>
         <mxCell id="x_6" value="" style="html=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;exitX=1.0;exitY=0.4643;exitPerimeter=0;entryX=0.0;entryY=0.48901641;entryPerimeter=0;edgeStyle=none;rounded=0;curved=0;" edge="1" parent="1" source="fe" target="be">
           <mxGeometry relative="1" as="geometry" />
@@ -75,7 +75,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="x_13" value="HTTPS,&lt;br&gt;OAuth" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=8.5;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="586.629" y="29.166" width="32.102" height="24.760" as="geometry" />
+          <mxGeometry x="620.928" y="27.440" width="32.102" height="24.760" as="geometry" />
         </mxCell>
         <mxCell id="x_14" value="" style="html=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;exitX=1.0;exitY=0.8333;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;edgeStyle=none;rounded=0;curved=0;" edge="1" parent="1" source="be" target="oai">
           <mxGeometry relative="1" as="geometry">

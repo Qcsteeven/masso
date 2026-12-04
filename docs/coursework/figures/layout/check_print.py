@@ -89,11 +89,69 @@ def check(source, export):
                 f"{source.stem}/{key}: too little shaft is visible beside the arrowhead"
             )
         wires.append(deepcopy(g))
+    # Lifelines, activation bars and fragment borders are vertices in draw.io.
+    # Their strokes are just as visible behind a caption as ordinary message edges.
+    sequence = any("umlLifeline" in c.get("style", "") for c in native.iter("mxCell"))
+    for cell in native.iter("mxCell"):
+        shape = cell.get("style", "")
+        actor = "umlActor" in shape
+        geometry = cell.find("mxGeometry")
+        frame = (
+            source.stem in ("36", "37", "38", "39")
+            and cell.get("vertex")
+            and not cell.get("value")
+            and geometry is not None
+            and float(geometry.get("width", 0)) > 320
+        )
+        if (
+            not actor
+            and not frame
+            and not (sequence and cell.get("vertex") and not shape.startswith("text;"))
+        ):
+            continue
+        group = groups[cell.get("id")]
+        if actor:
+            head = group.find(".//" + SVG + "ellipse")
+            if (
+                head is None
+                or abs(float(head.get("rx")) - float(head.get("ry"))) > 0.025
+            ):
+                raise ValueError(
+                    f"{source.stem}/{cell.get('id')}: actor head is not circular"
+                )
+        outline = deepcopy(group)
+        for g in list(outline.iter()):
+            for child in list(g):
+                if child.tag == SVG + "switch":
+                    g.remove(child)
+            if g.tag in (SVG + "path", SVG + "rect", SVG + "ellipse"):
+                g.set("fill", "none")
+                g.attrib.pop("style", None)
+        wires.append(outline)
     with pymupdf.open(stream=ET.tostring(wires), filetype="svg") as drawing:
         pix = drawing[0].get_pixmap(matrix=pymupdf.Matrix(ZOOM, ZOOM), alpha=True)
     wire_ink = np.frombuffer(pix.samples, dtype=np.uint8).reshape(
         pix.height, pix.width, pix.n
     )[:, :, -1]
+    # Include a three-quarter-pixel print clearance around each stroke.
+    pad = 3
+    expanded = np.pad(wire_ink, pad)
+    wire_ink = np.maximum.reduce(
+        [
+            expanded[pad + dy : pad + dy + pix.height, pad + dx : pad + dx + pix.width]
+            for dx, dy in (
+                (0, 0),
+                (-pad, 0),
+                (pad, 0),
+                (0, -pad),
+                (0, pad),
+                (-2, -2),
+                (-2, 2),
+                (2, -2),
+                (2, 2),
+            )
+        ]
+    )
     errors = []
     count = 0
     for cell in native.iter("mxCell"):
@@ -130,4 +188,6 @@ if __name__ == "__main__":
             failures.append((source.stem, overlap))
     print(f"{edges} connectors, {labels} text objects")
     if failures:
-        raise SystemExit(f"Ink intersects a connector: {failures}")
+        raise SystemExit(
+            f"Insufficient clearance between text and linework: {failures}"
+        )

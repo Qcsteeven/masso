@@ -53,5 +53,23 @@
   "unchanged_figures_from_previous_layout": 18,
   "source_diagram_cells_verified": 1627,
   "orthogonal_connectors_checked": 409,
-  "figure_text_objects_checked": 1074
+  "figure_text_objects_checked": 1074,
+  "actor_and_label_revision": {
+    "figures": [
+      7,
+      10,
+      16,
+      17,
+      26,
+      36,
+      37,
+      38
+    ],
+    "updated_figure_sheets": 12,
+    "actor_shapes_checked": 13,
+    "diagram_sheets_checked": 28,
+    "text_overlaps_detected": 0,
+    "text_connector_collisions_detected": 0,
+    "pdf_image_aspect_ratios_verified": 46
+  }
 }

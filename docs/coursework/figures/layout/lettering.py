@@ -4,6 +4,7 @@ import argparse
 import html
 import math
 import re
+from bisect import bisect_right
 from functools import lru_cache
 from itertools import pairwise
 from pathlib import Path
@@ -43,6 +44,18 @@ BODY = {
     "38": 8,
     "39": 9.3,
     "40": 9.3,
+}
+
+# Minimum gaps between consecutive lifelines, in body-font units, fitted for A4.
+COLUMNS = {
+    "10": [14, 19, 19],
+    "16-1": [10, 19, 34],
+    "16-2": [9, 9, 9, 9, 8],
+    "16-3": [12, 9, 41, 17, 9],
+    "17-1": [15.5, 8, 9, 9, 8, 9],
+    "17-2": [9, 9, 9, 9],
+    "17-3": [13.6] * 6,
+    "26": [22, 9, 9, 15.5],
 }
 
 
@@ -343,7 +356,9 @@ def box_obstacles(by, movable, number):
             and w > 320
             and h > 55
         ):
-            continue
+            fixed.extend(
+                [(x, y, w, 0), (x, y + h, w, 0), (x, y, 0, h), (x + w, y, 0, h)]
+            )
         elif w > 0 and h > 0:
             fixed.append((x, y, w, h))
     return fixed
@@ -379,7 +394,7 @@ def fit_lines(text, width, size, measure):
     return lines, width + 4, len(lines) * size * 1.28 + 3
 
 
-def candidate_boxes(center, wire, w, h, sequence):
+def candidate_boxes(center, wire, w, h):
     cx, cy = center
     # Try the original location first. Use the interior of a run before approaching a bend.
     yield cx - w / 2, cy - h / 2
@@ -396,8 +411,7 @@ def candidate_boxes(center, wire, w, h, sequence):
             ):
                 for d in (2.6, 6, 12, 21, 32):
                     yield x - w / 2, py - d - h
-                    if not sequence:
-                        yield x - w / 2, py + d
+                    yield x - w / 2, py + d
         else:
             lo, hi = sorted((py, qy))
             for y in (
@@ -412,7 +426,7 @@ def candidate_boxes(center, wire, w, h, sequence):
 
 
 def label_position(
-    options, center, original_width, wire, seq, obstacles, taken, segs, bounds
+    options, center, original_width, wire, obstacles, taken, segs, bounds
 ):
     cx, cy = center
     l, t, r, bot = bounds
@@ -446,7 +460,7 @@ def label_position(
         best = (score, b, lines)
 
     for lines, (bw, bh) in options.items():
-        for px, py in candidate_boxes((cx, cy), wire, bw, bh, seq):
+        for px, py in candidate_boxes((cx, cy), wire, bw, bh):
             attempt(px, py, lines, bw, bh)
         for dx in (0, -5, 5, -12, 12, -24, 24):
             for dy in (0, -4, 4, -10, 10, -17, 17):
@@ -488,10 +502,6 @@ def arrange(by, paths, number, size, measure):
     t = min(r[1] for r in bounds) - 8
     r = max(b[0] + b[2] for b in bounds) + 8
     bot = max(b[1] + b[3] for b in bounds) + 8
-    seq = number in (10, 16, 17, 26)
-    # Sequence guard rails and activation bars may continue behind lettering, but message arrows must stay clear.
-    if seq:
-        fixed = [b for b in fixed if b[2] > 12 or b[3] < 25]
     taken = []
     for k, c in sorted(
         movable.items(),
@@ -503,8 +513,6 @@ def arrange(by, paths, number, size, measure):
         text = bare(c.get("value"))
         owner = owners.get(k)
         wire = paths.get(owner, [])
-        if seq and text.startswith("["):
-            wire = []
         if number in (7, 8, 18):
             wire = []  # use the hand-set side of each transition
         widths = {
@@ -523,7 +531,7 @@ def arrange(by, paths, number, size, measure):
             lines, bw, bh = fit_lines(text, width, size, measure)
             options.setdefault(tuple(lines), (bw, bh))
         best = label_position(
-            options, (cx, cy), w, wire, seq, fixed, taken, segs, (l, t, r, bot)
+            options, (cx, cy), w, wire, fixed, taken, segs, (l, t, r, bot)
         )
         if not best:
             raise ValueError(f"No clear position for {number}/{k}: {text}")
@@ -575,6 +583,255 @@ def expand_attribute_rows(by):
         place(parent_cell, px, py, pw, ph + 10)
 
 
+def sequence_layout(by, paths, size, measure, columns):
+    """Lay messages in chronological rows with a free text column above each arrow."""
+    geometry = {k: box(c) for k, c in by.items() if c.get("vertex")}
+    lifelines = {k for k in geometry if "umlLifeline" in by[k].get("style", "")}
+    frames = {k for k in geometry if "umlFrame" in by[k].get("style", "")}
+    centers = sorted(geometry[k][0] + geometry[k][2] / 2 for k in lifelines)
+    # Size each inter-participant column for its own messages. A long URL in
+    # one exchange should not make every other column wider at print scale.
+    ordered = sorted(lifelines, key=lambda k: geometry[k][0] + geometry[k][2] / 2)
+    gaps = [
+        max(
+            size * em,
+            (geometry[a][2] + geometry[b][2]) / 2 + 6,
+        )
+        for (a, b), em in zip(pairwise(ordered), columns, strict=True)
+    ]
+
+    def nearest(x):
+        return min(range(len(centers)), key=lambda i: abs(centers[i] - x))
+
+    for k, c in by.items():
+        text = bare(c.get("value", ""))
+        if not re.match(r"^\d+:", text):
+            continue
+        path = paths["c" + str(int(k[1:]) - 1)]
+        a, b = sorted((nearest(path[0][0]), nearest(path[-1][0])))
+        eligible = range(a, b) if a != b else [min(a, len(gaps) - 1)]
+        i = max(eligible, key=lambda j: gaps[j])
+        gaps[i] = max(
+            gaps[i], max(measure(word) * size for word in text.split()) + size * 5.5
+        )
+    anchors = [centers[0]]
+    for gap in gaps:
+        anchors.append(anchors[-1] + gap)
+
+    def xx(x):
+        if x <= centers[0]:
+            return anchors[0] + x - centers[0]
+        if x >= centers[-1]:
+            return anchors[-1] + x - centers[-1]
+        i = bisect_right(centers, x) - 1
+        return anchors[i] + (x - centers[i]) * gaps[i] / (centers[i + 1] - centers[i])
+
+    for k, (x, y, w, h) in geometry.items():
+        if k in lifelines:
+            header = float(attrs(by[k])["size"])
+            if "participant=umlActor" in by[k].get("style", ""):
+                # draw.io draws the head with radii width/4 and header height/8.
+                header = max(header, 3.6 * size)
+                w2 = header / 2
+                style(
+                    by[k],
+                    size=header,
+                    verticalLabelPosition="top",
+                    verticalAlign="bottom",
+                    whiteSpace="nowrap",
+                    spacingTop=0,
+                    spacingBottom=3,
+                )
+            else:
+                caption = bare(by[k].get("value"))
+                w2 = max(w, max(measure(word) * size for word in caption.split()) + 12)
+                lines, _, text_height = fit_lines(caption, w2 - 10, size, measure)
+                by[k].set("value", "<br>".join(html.escape(line) for line in lines))
+                style(by[k], size=max(header, text_height + 9), whiteSpace="nowrap")
+            place(by[k], xx(x + w / 2) - w2 / 2, y, w2, h)
+        else:
+            place(by[k], xx(x), y, xx(x + w) - xx(x), h)
+    paths = {k: [(xx(x), y) for x, y in p] for k, p in paths.items()}
+    rails = anchors
+    activations = [box(by[k]) for k in geometry if not by[k].get("value")]
+    original_frames = {k: box(by[k]) for k in frames}
+    for k in frames:
+        width = max(26, size * 3)
+        x, y, w, h = box(by[k])
+        right = x + w
+        for rail in rails:
+            if x < rail < x + width + size:
+                contains = any(
+                    y < top and top + height < y + h and x <= left < rail
+                    for left, top, _, height in original_frames.values()
+                )
+                x = rail - width - size - (size if contains else 0)
+                break
+        original_left = original_frames[k][0]
+        if x != original_left:
+            for edge, points in paths.items():
+                if "endArrow=none;" in by[edge].get("style", ""):
+                    paths[edge] = [
+                        (
+                            x
+                            if abs(px - original_left) < 0.15 and y < py < y + h
+                            else px,
+                            py,
+                        )
+                        for px, py in points
+                    ]
+        place(by[k], x, y, right - x, h)
+        style(by[k], width=width, height=max(17, size * 1.7))
+    frame_boxes = [box(by[k]) for k in frames]
+    tabs = [
+        (x, y, float(attrs(by[k])["width"]))
+        for k in frames
+        for x, y, _, _ in [box(by[k])]
+    ]
+    before, after = {}, {}
+    for path in paths.values():
+        if path[-1][1] > path[0][1]:
+            before[path[-1][1]] = 9
+    start = max(geometry[k][1] + float(attrs(by[k])["size"]) for k in lifelines)
+    levels = {y for path in paths.values() for x, y in path}
+    for k in frames:
+        _, y, _, h = box(by[k])
+        levels.update([y, y + h])
+        after[y] = float(attrs(by[k]).get("height", 20)) + 2
+    labels = {}
+    for k, c in by.items():
+        if not c.get("value") or k in lifelines or k in frames:
+            continue
+        text = bare(c.get("value"))
+        x, y, w, _ = box(c)
+        guard = text.startswith("[")
+        note = attrs(c).get("shape") == "note"
+        if note:
+            low, high = x, x + w
+            prefer = x + w / 2
+            guard = True
+        elif guard:
+            near = [
+                f for f in frame_boxes if abs(f[1] - y) < 5 and f[0] <= x <= f[0] + f[2]
+            ]
+            if near:
+                y = max(y, min(near, key=lambda f: abs(f[1] - y))[1] + 1.5)
+            active = [
+                f
+                for f in frame_boxes
+                if f[1] - 0.1 <= y <= f[1] + f[3] + 0.1 and f[0] <= x < f[0] + f[2]
+            ]
+            if not active:
+                raise ValueError((k, text))
+            fx, fy, fw, _ = min(active, key=lambda f: f[2])
+            low, high = fx + 4, fx + fw - 4
+            prefer = x + w / 2
+        else:
+            edge = "c" + str(int(k[1:]) - 1)
+            p = paths[edge]
+            y = p[0][1]
+            low, high = sorted([p[0][0], p[-1][0]])
+            if high - low < size * 3:
+                low = p[0][0]
+                high = next((r for r in rails if r > low + size * 3), low + size * 16)
+            prefer = (low + high) / 2
+        cuts = [(r - 1, r + 1) for r in rails]
+        cuts.extend(
+            (xx, xx + ww)
+            for xx, yy, ww, hh in activations
+            if yy - 1 <= y <= yy + hh + 1
+        )
+        for fx, fy, fw, fh in frame_boxes:
+            if fy - 1 <= y <= fy + fh + 1:
+                cuts.extend([(fx - 1, fx + 1), (fx + fw - 1, fx + fw + 1)])
+        if guard:
+            cuts.extend((tx, tx + tw) for tx, ty, tw in tabs if abs(ty - y) < 8)
+        gap = max(2.8, size * 0.32)
+        left = low + gap
+        lanes = []
+        for a, b in sorted(cuts) + [(high, high)]:
+            right = min(high, a - gap)
+            if right > left:
+                lanes.append((left, right))
+            left = max(left, b + gap)
+        choices = []
+        for a, b in lanes:
+            inset = 8 if note else 0
+            lines, bw, bh = fit_lines(text, b - a - 4 - inset, size, measure)
+            bw += inset
+            bh += inset
+            if bw > b - a + 0.01:
+                continue
+            cx = max(a + bw / 2, min(prefer, b - bw / 2))
+            choices.append(
+                (
+                    len(lines) * size * 1.7 + abs(cx - prefer) * 0.2,
+                    cx - bw / 2,
+                    bw,
+                    bh,
+                    lines,
+                )
+            )
+        if not choices:
+            raise ValueError(
+                f"No lane for {k} {text} between {low} and {high}: {lanes}"
+            )
+        _, left, bw, bh, lines = min(choices)
+        labels[k] = (left, y, bw, bh, lines, guard)
+        levels.add(y)
+        margin = after if guard else before
+        margin[y] = max(margin.get(y, 0), bh + gap + 1)
+    # Keep frame boundaries, condition rows, call arrows and return arrows in source order.
+    old = sorted(levels)
+    new = []
+    prev = None
+    for y in old:
+        gap = 6 if prev is None else min(4, max(1.5, (y - prev) * 0.25))
+        new.append(
+            (start + 4 if prev is None else new[-1] + after.get(prev, 0))
+            + gap
+            + before.get(y, 0)
+        )
+        prev = y
+
+    def yy(y):
+        if y <= old[0]:
+            return new[0] + y - old[0]
+        if y >= old[-1]:
+            return new[-1] + y - old[-1]
+        i = bisect_right(old, y) - 1
+        return new[i] + (y - old[i]) * (new[i + 1] - new[i]) / (old[i + 1] - old[i])
+
+    for k, (x, y, w, h) in geometry.items():
+        if k in labels:
+            continue
+        x, _, w, _ = box(by[k])
+        top = y if k in lifelines else yy(y)
+        place(by[k], x, top, w, yy(y + h) - top)
+    for k, p in paths.items():
+        set_path(by[k], by, [(x, yy(y)) for x, y in p])
+    for k, (x, y, bw, bh, lines, guard) in labels.items():
+        c = by[k]
+        top = yy(y) + 2 if guard else yy(y) - bh - max(2.8, size * 0.32)
+        place(c, x, top, bw, bh)
+        c.set("value", "<br>".join(html.escape(line, quote=False) for line in lines))
+        style(
+            c,
+            align="center",
+            verticalAlign="middle",
+            spacing=0,
+            spacingLeft=0,
+            spacingRight=0,
+            spacingTop=0,
+            spacingBottom=0,
+            whiteSpace="nowrap",
+            labelBackgroundColor="none",
+        )
+        if attrs(c).get("shape") != "note":
+            style(c, fillColor="none")
+    return len(labels)
+
+
 def finish(source, dest, measure):
     doc = ET.parse(source)
     by = {c.get("id"): c for c in list(doc.find(".//root"))[2:]}
@@ -592,10 +849,27 @@ def finish(source, dest, measure):
             place(by[key], x - 4, y - 2, w + 8, h + 4)
     if number == 36:
         x, y, w, h = box(by["users"])
-        place(by["users"], x, y, w + 6, h + 16)
+        place(by["users"], x - 38, y, w + 6, h + 16)
+        x, y, w, h = box(by["x_1"])
+        place(by["x_1"], x - 6, y, w + 22, h)
+        for key in ("giga", "oai", "mon"):
+            x, y, w, h = box(by[key])
+            place(by[key], x + 46, y, w, h)
+        for key, x, y in (("x_5", 43, 53), ("x_13", 616, 30)):
+            _, _, w, h = box(by[key])
+            place(by[key], x, y, w, h)
     if number == 37:
         x, y, w, h = box(by["llm_gateway"])
         place(by["llm_gateway"], x, y - 2, w, h + 7)
+        for key in ("x_1", "bnd"):
+            x, y, w, h = box(by[key])
+            place(by[key], x - 5, y - 1, w + 10, h + 9)
+        for key in ("pg", "llm", "dock"):
+            x, y, w, h = box(by[key])
+            place(by[key], x, y + 36, w, h)
+        for key, x in (("x_9", 102), ("x_11", 284), ("x_13", 466)):
+            _, _, w, h = box(by[key])
+            place(by[key], x, 398, w, h)
     shifts = {
         15: {"c26": 14},
         38: {
@@ -619,6 +893,15 @@ def finish(source, dest, measure):
         x, y, w, h = box(by[key])
         place(by[key], x + dx, y, w, h)
     if number == 38:
+        style(by["gl"], spacingLeft=3, spacingRight=3)
+        x, y, w, h = box(by["x_1"])
+        place(by["x_1"], x, y - 10, w, h + 10)
+        for key, shift in (("loc", 13), ("tpl", 26)):
+            x, y, w, h = box(by[key])
+            place(by[key], x + shift, y, w, h)
+        for key, x in (("x_34", 392), ("x_36", 568)):
+            place(by[key], x, 351, 44, 32)
+        place(by["x_37"], 236, 425, 499, 25)
         place(by["x_18"], 495, 99, 156, 55)
     paths = {}
     for k, c in by.items():
@@ -629,7 +912,18 @@ def finish(source, dest, measure):
         if c.get("value"):
             style(c, fontSize=size, labelBackgroundColor="none")
             c.set("value", re.sub(r"font-size\s*:\s*[\d.]+px;?", "", c.get("value")))
-    count = arrange(by, paths, number, size, measure)
+    for c in by.values():
+        if attrs(c).get("shape") == "umlActor":
+            x, y, w, h = box(c)
+            place(c, x + w / 2 - h / 4, y, h / 2, h)
+            if number == 36:
+                bx, by0, bw, _ = box(by["users"])
+                place(c, bx + bw / 2 - 7, by0 - 32, 14, 28)
+    count = (
+        sequence_layout(by, paths, size, measure, COLUMNS[source.stem])
+        if number in (10, 16, 17, 26)
+        else arrange(by, paths, number, size, measure)
+    )
     for k, p in paths.items():
         assert all(
             min(abs(a[0] - b[0]), abs(a[1] - b[1])) < 0.025 for a, b in pairwise(p)

@@ -6,7 +6,7 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="x_1" value="" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1;align=center;verticalAlign=middle;spacing=4;dashed=1;dashPattern=4 3;arcSize=1;" vertex="1" parent="1">
-          <mxGeometry x="0.000" y="55.625" width="740.000" height="330.042" as="geometry" />
+          <mxGeometry x="-5.000" y="54.625" width="750.000" height="339.042" as="geometry" />
         </mxCell>
         <mxCell id="x_2" value="Backend/API [Контейнер: Python 3.13, FastAPI]" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=7.8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
           <mxGeometry x="564.311" y="371.500" width="160.320" height="12.984" as="geometry" />
@@ -15,19 +15,19 @@
           <mxGeometry x="268.314" y="-1.000" width="216.057" height="39.083" as="geometry" />
         </mxCell>
         <mxCell id="bnd" value="" style="rounded=0;html=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
-          <mxGeometry x="0.000" y="55.625" width="740.000" height="330.042" as="geometry" />
+          <mxGeometry x="-5.000" y="54.625" width="750.000" height="339.042" as="geometry" />
         </mxCell>
-        <mxCell id="x_3" value="" style="html=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;exitX=0.2727;exitY=1.0;exitPerimeter=0;entryX=0.44220641;entryY=0.0;entryPerimeter=0;edgeStyle=none;rounded=0;curved=0;" edge="1" parent="1" source="fe" target="bnd">
+        <mxCell id="x_3" value="" style="html=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;exitX=0.2727;exitY=1.0;exitPerimeter=0;entryX=0.44297699;entryY=0.0;entryPerimeter=0;edgeStyle=none;rounded=0;curved=0;" edge="1" parent="1" source="fe" target="bnd">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="x_4" value="REST /api [HTTPS]" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=7.8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="237.805" y="40.491" width="67.699" height="12.984" as="geometry" />
+          <mxGeometry x="241.534" y="39.862" width="67.699" height="12.984" as="geometry" />
         </mxCell>
-        <mxCell id="x_5" value="" style="html=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;exitX=0.7273;exitY=1.0;exitPerimeter=0;entryX=0.57493548;entryY=0.0;entryPerimeter=0;edgeStyle=none;rounded=0;curved=0;" edge="1" parent="1" source="fe" target="bnd">
+        <mxCell id="x_5" value="" style="html=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;exitX=0.7273;exitY=1.0;exitPerimeter=0;entryX=0.57393634;entryY=0.0;entryPerimeter=0;edgeStyle=none;rounded=0;curved=0;" edge="1" parent="1" source="fe" target="bnd">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="x_6" value="WebSocket /ws [WSS]" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=7.8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="452.720" y="40.491" width="75.921" height="12.984" as="geometry" />
+          <mxGeometry x="443.452" y="39.862" width="75.921" height="12.984" as="geometry" />
         </mxCell>
         <mxCell id="auth" value="&lt;b&gt;&lt;span&gt;auth&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Компонент: app/auth]&lt;/span&gt;&lt;br&gt;&lt;span&gt;POST /auth/login, /auth/refresh, /auth/logout; GET /auth/me; JWT и refresh-cookie, argon2, проверка ролей (deps.py), блокировка подбора пароля&lt;/span&gt;&lt;br&gt;&lt;i&gt;&lt;span&gt;→ audit&lt;/span&gt;&lt;/i&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=7.8;labelBackgroundColor=none;" vertex="1" parent="1">
           <mxGeometry x="-0.314" y="59.750" width="192.143" height="70.625" as="geometry" />
@@ -90,31 +90,31 @@
           <mxGeometry x="551.090" y="330.253" width="186.306" height="32.952" as="geometry" />
         </mxCell>
         <mxCell id="pg" value="&lt;b&gt;&lt;span&gt;PostgreSQL 18 + pgvector&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Контейнер]&lt;/span&gt;" style="shape=cylinder3;html=1;boundedLbl=1;backgroundOutline=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;size=5.19;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=7.8;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="12.686" y="407.917" width="169.143" height="37.083" as="geometry" />
+          <mxGeometry x="12.686" y="443.917" width="169.143" height="37.083" as="geometry" />
         </mxCell>
         <mxCell id="llm" value="&lt;b&gt;&lt;span&gt;LLM-провайдеры&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Контейнеры и внешние системы]&lt;/span&gt;&lt;br&gt;&lt;span&gt;gpt2giga → GigaChat API, внешний OpenAI-совместимый API, Ollama&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;dashed=1;dashPattern=4 3;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=7.8;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="184.514" y="402.917" width="189.143" height="43.083" as="geometry" />
+          <mxGeometry x="184.514" y="438.917" width="189.143" height="43.083" as="geometry" />
         </mxCell>
         <mxCell id="dock" value="&lt;b&gt;&lt;span&gt;Docker Engine&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Внешняя система]&lt;/span&gt;&lt;br&gt;&lt;span&gt;учебные среды и контейнеры запуска кода&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;dashed=1;dashPattern=4 3;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;fontSize=7.8;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="376.343" y="402.917" width="184.143" height="43.083" as="geometry" />
+          <mxGeometry x="376.343" y="438.917" width="184.143" height="43.083" as="geometry" />
         </mxCell>
         <mxCell id="x_8" value="" style="html=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.49113176;entryY=0.0;entryPerimeter=0;edgeStyle=none;rounded=0;curved=0;" edge="1" parent="1" source="db" target="pg">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="x_9" value="SQL [asyncpg]" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=7.8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="98.758" y="390.800" width="51.440" height="12.984" as="geometry" />
+          <mxGeometry x="127.423" y="399.160" width="51.440" height="12.984" as="geometry" />
         </mxCell>
         <mxCell id="x_10" value="" style="html=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.52643503;entryY=0.0;entryPerimeter=0;edgeStyle=none;rounded=0;curved=0;" edge="1" parent="1" source="llm_gateway" target="llm">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="x_11" value="HTTP(S),&lt;br&gt;OpenAI-совместимый&lt;br&gt;API" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=7.8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="240.805" y="448.316" width="76.561" height="32.952" as="geometry" />
+        <mxCell id="x_11" value="HTTP(S), OpenAI-совместимый API" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=7.8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
+          <mxGeometry x="318.622" y="396.660" width="124.013" height="12.984" as="geometry" />
         </mxCell>
         <mxCell id="x_12" value="" style="html=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.45927078;entryY=0.0;entryPerimeter=0;edgeStyle=none;rounded=0;curved=0;" edge="1" parent="1" source="sandbox" target="dock">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="x_13" value="Docker API [unix-сокет]" style="text;html=1;strokeColor=none;fontFamily=Times New Roman;fontColor=#000000;fontStyle=0;fontSize=7.8;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;whiteSpace=nowrap;fillColor=none;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="463.915" y="388.300" width="83.104" height="12.984" as="geometry" />
+          <mxGeometry x="506.276" y="396.660" width="83.104" height="12.984" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
