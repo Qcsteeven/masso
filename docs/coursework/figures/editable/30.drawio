@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="MASSO generator" version="24.0.0">
+  <diagram id="30" name="30">
+    <mxGraphModel dx="720" dy="438" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="720" pageHeight="438" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="paper" vertex="1" parent="1" style="rounded=0;fillColor=#FFFFFF;strokeColor=none;">
+          <mxGeometry width="720" height="438" as="geometry" />
+        </mxCell>
+        <mxCell id="x_1" value="&lt;b&gt;Вход&lt;/b&gt;&lt;br&gt;/login" style="rounded=0;arcSize=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=0.85;align=center;verticalAlign=middle;spacing=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="110" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="x_2" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#202020;strokeWidth=1;endSize=6;endArrow=block;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="27" as="sourcePoint" />
+            <mxPoint x="163" y="27" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_3" value="&lt;b&gt;Главное меню по роли пользователя&lt;/b&gt;" style="rounded=0;arcSize=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#F1F1F1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;strokeWidth=0.85;align=center;verticalAlign=middle;spacing=1;" vertex="1" parent="1">
+          <mxGeometry x="164" y="10" width="250" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="x_4" value="Из главного меню открываются разделы своей роли. Стрелка внутри раздела ведёт на вложенный экран." style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.4;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="428" y="9" width="281" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="x_5" value="&lt;b&gt;Обучающийся&lt;/b&gt;" style="rounded=0;arcSize=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#F1F1F1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;strokeWidth=0.85;align=center;verticalAlign=middle;spacing=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="59" width="342" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="x_6" value="6  Мои назначения" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="13" y="86" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_7" value="/" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="194.68" y="86" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_8" value="7  Рабочая область" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="13" y="104" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_9" value="/sessions/:id" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="194.68" y="104" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_10" value="↳ 8  Терминал" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="13" y="122" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_11" value="режим container" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="194.68" y="122" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_12" value="↳ 9  Документный тренажёр" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="13" y="140" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_13" value="режим document" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="194.68" y="140" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_14" value="↳ 10  Редактор кода и тесты" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="13" y="158" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_15" value="режим code" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="194.68" y="158" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_16" value="11  Мои протоколы" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="13" y="176" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_17" value="/reports" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="194.68" y="176" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_18" value="↳ 12  Протокол сессии" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="13" y="194" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_19" value="/reports/:sessionId" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="194.68" y="194" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_20" value="13  Карта компетенций" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="13" y="212" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_21" value="/skills" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="194.68" y="212" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_22" value="Префикс маршрута: /student" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11;align=left;verticalAlign=middle;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="13" y="230" width="336" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="x_23" value="&lt;b&gt;Преподаватель&lt;/b&gt;" style="rounded=0;arcSize=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#F1F1F1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;strokeWidth=0.85;align=center;verticalAlign=middle;spacing=1;" vertex="1" parent="1">
+          <mxGeometry x="368" y="59" width="342" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="x_24" value="14  Панель группы" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="371" y="86" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_25" value="/" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="552.6800000000001" y="86" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_26" value="15  След и оценка" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="371" y="104" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_27" value="/sessions/:sessionId" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="552.6800000000001" y="104" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_28" value="16  Назначения" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="371" y="122" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_29" value="/assignments" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="552.6800000000001" y="122" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_30" value="17  Экспорт отчётов" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="371" y="140" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_31" value="/export" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="552.6800000000001" y="140" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_32" value="Префикс маршрута: /teacher" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11;align=left;verticalAlign=middle;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="371" y="158" width="336" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="x_33" value="&lt;b&gt;Методист&lt;/b&gt;" style="rounded=0;arcSize=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#F1F1F1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;strokeWidth=0.85;align=center;verticalAlign=middle;spacing=1;" vertex="1" parent="1">
+          <mxGeometry x="368" y="203" width="342" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="x_34" value="18  Граф компетенций" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="371" y="230" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_35" value="/skills" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="552.6800000000001" y="230" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_36" value="19  Шаблоны сценариев" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="371" y="248" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_37" value="/templates" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="552.6800000000001" y="248" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_38" value="↳ 20  Шаблон и валидация" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="371" y="266" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_39" value="/templates/:id" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="552.6800000000001" y="266" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_40" value="21  Целевые уровни" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="371" y="284" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_41" value="/targets" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="552.6800000000001" y="284" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_42" value="Префикс маршрута: /methodist" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11;align=left;verticalAlign=middle;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="371" y="302" width="336" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="x_43" value="&lt;b&gt;Администратор&lt;/b&gt;" style="rounded=0;arcSize=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#F1F1F1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;strokeWidth=0.85;align=center;verticalAlign=middle;spacing=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="275" width="342" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="x_44" value="22  Пользователи и роли" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="13" y="302" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_45" value="/users" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="194.68" y="302" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_46" value="23  LLM и песочницы" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="13" y="320" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_47" value="/llm" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="194.68" y="320" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_48" value="24  Аудит и безопасность" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="13" y="338" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_49" value="/audit" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="194.68" y="338" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_50" value="Префикс маршрута: /admin" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11;align=left;verticalAlign=middle;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="13" y="356" width="336" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="x_51" value="&lt;b&gt;Системный администратор&lt;/b&gt;" style="rounded=0;arcSize=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#F1F1F1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;strokeWidth=0.85;align=center;verticalAlign=middle;spacing=1;" vertex="1" parent="1">
+          <mxGeometry x="368" y="347" width="342" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="x_52" value="25  Состояние системы" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="371" y="374" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_53" value="/" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="552.6800000000001" y="374" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_54" value="26  Аудит и безопасность" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.6;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="371" y="392" width="184.68" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_55" value="/audit" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.1;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="552.6800000000001" y="392" width="154.32" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="x_56" value="Префикс маршрута: /sysadmin" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11;align=left;verticalAlign=middle;fontStyle=1;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="371" y="410" width="336" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="x_57" value="Из экрана 15 доступен протокол 12. Экраны 24 и 26 открывают общий аудит. Администратору также доступны экраны 18–21 и 25." style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.4;align=left;verticalAlign=middle;fontStyle=0;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="12" y="391" width="340" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

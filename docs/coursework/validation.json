@@ -1,17 +1,16 @@
 {
-  "pages": 87,
+  "pages": 91,
   "figures": 40,
   "new_official_screenshots": 5,
   "tables": 41,
   "labelled_continuations": 7,
   "external_sources": 14,
   "contents_entries": 23,
-  "native_picture_borders": 40,
+  "native_picture_borders": 44,
   "table_font_pt": 14,
   "margin_concerns": 0,
   "engine": "ONLYOFFICE Desktop Editors native converter",
-  "preserved_original_image_bytes": 29,
-  "diagrams_with_only_reference_label_edits": 6,
+  "diagrams_with_only_reference_label_edits": 4,
   "title_revision": {
     "variant": 4,
     "title_year": 2026,
@@ -25,5 +24,14 @@
       1
     ],
     "engine": "ONLYOFFICE Desktop Editors native converter"
-  }
+  },
+  "figure_sheets": 44,
+  "figure_layout_revisions": [
+    16,
+    17,
+    30,
+    32,
+    39
+  ],
+  "unchanged_figures_from_previous_layout": 35
 }
