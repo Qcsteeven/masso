@@ -14,6 +14,20 @@ from xml.etree import ElementTree as ET
 import pymupdf
 from compact import box, place, style
 
+# These source annotations are explained in the coursework text before the diagrams.
+REPORT_NOTES = {
+    "18": ("x_30",),
+    "30": ("x_109",),
+    "33": ("x_10",),
+    "34": ("x_14",),
+    "35": ("x_1",),
+    "37": ("x_7",),
+    "38": ("x_18", "x_37"),
+    "39": ("x_5",),
+    "01": ("x_80",),
+    "32-3": ("x_28",),
+}
+
 # Reference units are draw.io pixels before the A4 illustration is scaled.
 BODY = {
     "01": 9,
@@ -928,6 +942,9 @@ def finish(source, dest, measure):
         assert all(
             min(abs(a[0] - b[0]), abs(a[1] - b[1])) < 0.025 for a, b in pairwise(p)
         ), (k, p)
+    graph_root = doc.find(".//root")
+    for cell_id in REPORT_NOTES.get(source.stem, ()):
+        graph_root.remove(by[cell_id])
     ET.indent(doc)
     doc.write(dest / source.name, encoding="utf-8", xml_declaration=True)
     print(source.stem, len(paths), count, flush=True)

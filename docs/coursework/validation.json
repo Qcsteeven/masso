@@ -1,11 +1,11 @@
 {
-  "pages": 93,
+  "pages": 94,
   "figures": 40,
   "new_official_screenshots": 5,
-  "tables": 41,
-  "labelled_continuations": 7,
-  "external_sources": 14,
-  "contents_entries": 23,
+  "tables": 42,
+  "labelled_continuations": 8,
+  "external_sources": 19,
+  "contents_entries": 24,
   "native_picture_borders": 46,
   "table_font_pt": 14,
   "margin_concerns": 0,
@@ -71,5 +71,182 @@
     "text_overlaps_detected": 0,
     "text_connector_collisions_detected": 0,
     "pdf_image_aspect_ratios_verified": 46
+  },
+  "sto_review_2026_12_05": {
+    "pages": 92,
+    "submission_forms": "2026 discipline sample with STO appendix B student field",
+    "author_variant": 4,
+    "checked_contents_entries": 23,
+    "verified_data_rows": 239,
+    "verified_table_parts": 48,
+    "first_and_repeated_captions_verified": true,
+    "table_14_page": 25,
+    "editorial_rewrite": "deferred",
+    "gostforge_signals_reviewed": 10,
+    "mirrored_margins": false,
+    "year_from_bottom_mm": 22.6
+  },
+  "current_front_pages": {
+    "template": "Привалихин Дмитрий Сергеевич_КП_(42).docx",
+    "pages": 92,
+    "unchanged_pages_from_page_3": 90,
+    "reference_literature_entries_preserved": 4,
+    "document_designation": "1.004.00.00 ПЗ",
+    "assignment_variant": 4,
+    "title_year_distance_from_page_bottom_mm": 31.4,
+    "title_issue_date_from_template": "2026-09-21",
+    "assignment_submission_date_from_template": "2026-12-18",
+    "gostforge_signals_unchanged": 10
+  },
+  "nsi_revision": {
+    "pages": 93,
+    "nsi_section_pages": [
+      30,
+      35
+    ],
+    "tables": 41,
+    "data_rows": 243,
+    "table_parts": 48,
+    "labelled_continuations": 7,
+    "table_continuation_pages": [
+      [
+        8,
+        4
+      ],
+      [
+        21,
+        9
+      ],
+      [
+        22,
+        10
+      ],
+      [
+        24,
+        13
+      ],
+      [
+        32,
+        19
+      ],
+      [
+        73,
+        31
+      ],
+      [
+        90,
+        40
+      ]
+    ],
+    "figures": 40,
+    "figure_sheets": 46,
+    "external_sources": 15,
+    "contents_entries": 23,
+    "title_and_assignment_identical": true,
+    "table_font_pt": 14
+  },
+  "editorial_revision": {
+    "pages": 91,
+    "figures": 40,
+    "figure_sheets": 46,
+    "tables": 41,
+    "data_rows": 243,
+    "labelled_continuations": 7,
+    "contents_entries": 23,
+    "external_sources": 15,
+    "reviewed_narrative_paragraphs": 147,
+    "edited_narrative_paragraphs": 116,
+    "reference_numbers_preserved": true,
+    "first_two_pages_pixel_identical": true,
+    "table_cells_verified_against_original_and_pdf": true,
+    "multi_sheet_figure_number_signals": 6,
+    "editorial_tool": "comol/Humanizer_RU 0.3.0, academic"
+  },
+  "book_sources_revision": {
+    "pages": 92,
+    "book_sources_added": 4,
+    "page_specific_book_citations": 6,
+    "first_mention_numbering_verified": true,
+    "book_links_verified_in_docx_and_pdf": true,
+    "printed_pages": {
+      "9": [
+        "37–38",
+        "28–29"
+      ],
+      "10": [
+        "9",
+        "10"
+      ],
+      "15": [
+        "166"
+      ],
+      "16": [
+        "71–72"
+      ]
+    },
+    "title_and_assignment_pixel_identical": true,
+    "verified_numbered_tables": 41,
+    "verified_labelled_table_continuations": 7,
+    "verified_figures": 40,
+    "gostforge_signals_for_multipage_figures": 6
+  },
+  "multi_sheet_caption_revision": {
+    "figures": [
+      16,
+      17,
+      32
+    ],
+    "changed_caption_pages": [
+      44,
+      45,
+      47,
+      48,
+      68,
+      69
+    ],
+    "pdf_pages": 92,
+    "pixel_identical_other_pages": 86,
+    "strict_eskd_figure_failures": 0,
+    "gostforge_signals_reviewed": {
+      "I.03": 6,
+      "I.05": 6
+    }
+  },
+  "current_review": {
+    "docx_sha256": "069292d8339115cc13a7e2135008c3c7ef4659e44fa33f9fcf3e119d9d46e37e",
+    "pdf_sha256": "5c02092ebc1d07747c3c02c286eae89c679c09f360a55c0f600e7b1285fb5e5b",
+    "rendered_pages": 94,
+    "figure_sheets": 46,
+    "table_parts": 50,
+    "glossary_pages": [
+      91,
+      92
+    ],
+    "glossary_entries": 49,
+    "figure_notes_moved": 11,
+    "affected_diagram_sheets": 10,
+    "subsections_with_new_introductions": [
+      "3.2",
+      "3.3",
+      "3.4",
+      "3.5",
+      "3.6"
+    ],
+    "sto_checks": {
+      "fail": 0,
+      "review": 17,
+      "pass": 42,
+      "na": 1
+    },
+    "gostforge": {
+      "I.03": 6,
+      "I.05": 6,
+      "figures": [
+        16,
+        17,
+        32
+      ],
+      "reason": "Профиль ожидает название у каждой подписи. Для листов 2 и 3 применено принятое в работе оформление по п. 6.9.7 ГОСТ Р 2.105–2019."
+    }
   }
 }
