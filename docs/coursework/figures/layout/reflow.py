@@ -5,7 +5,7 @@ import bisect
 from collections import defaultdict
 from copy import deepcopy
 import json
-import math
+import textwrap
 from pathlib import Path
 import re
 import subprocess
@@ -16,9 +16,7 @@ docs = tool_dir.parents[2]
 src = {
     16: docs / "diagrams/fig12_session.drawio",
     17: docs / "coursework/figure-sources/verification_sequence.drawio",
-    30: docs / "diagrams/fig35_ui_structure.drawio",
     32: docs / "coursework/figure-sources/logic.drawio",
-    39: docs / "diagrams/fig31_c4_deployment.drawio",
 }
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("output", type=Path, help="Directory for editable print sheets")
@@ -97,11 +95,9 @@ def page(n, title, items):
         assert c.get("parent") == "1" or c.get("parent") in ids
     # Enlarge small original labels for their measured print area. Keep text, HTML line breaks and shapes.
     minfont = {
-        16: [12, 12, 13, 13, 13],
-        17: [10, 10, 11, 10, 10, 11],
-        30: [14, 14, 14, 10],
-        32: [11, 11, 13, 12, 11],
-        39: [11, 11, 11],
+        16: [12, 12, 12],
+        17: [11, 11, 11],
+        32: [14, 14, 12],
     }[n][len(captions[n]) - 1]
     for c in items:
         if not c.get("value"):
@@ -155,7 +151,7 @@ def seq(n, bounds, titles):
                 events[cid(c)] = (a, b)
         keys = sorted(active, key=lifes.get)
         centers = [lifes[k] for k in keys]
-        new = [85 + 152 * i for i in range(len(keys))]
+        new = [72 + 108 * i for i in range(len(keys))]
 
         def xx(x):
             # Retain the offsets of activation bars, loop corners and arrowheads from the lifeline.
@@ -171,8 +167,7 @@ def seq(n, bounds, titles):
                 new[i + 1] - new[i]
             )
 
-        padding = 22 if n == 16 and low == 1869 else 0
-        yy = lambda y: 87 + padding + y - low
+        yy = lambda y: 87 + y - low
         selected = []
         for co in original:
             c = deepcopy(co)
@@ -182,8 +177,8 @@ def seq(n, bounds, titles):
             if k in lifes:
                 if k not in active:
                     continue
-                width = min(b, 146)
-                geo(c, xx(lifes[k]) - width / 2, 5, width, high - low + 88 + padding)
+                width = min(b, 103)
+                geo(c, xx(lifes[k]) - width / 2, 5, width, high - low + 88)
             elif "shape=umlFrame;" in s:
                 if y + h <= low or y >= high:
                     continue
@@ -195,7 +190,7 @@ def seq(n, bounds, titles):
                 if inside:
                     left = min(left, min(inside) - 60)
                     right = max(right, max(inside) + 21)
-                top = 61 + padding if y < low else yy(y)
+                top = 61 if y < low else yy(y)
                 geo(c, left, top, right - left, yy(min(high, y + h)) - top)
             elif c.get("edge") == "1":
                 g = c.find("mxGeometry")
@@ -231,9 +226,9 @@ def seq(n, bounds, titles):
                     left = dims(frame)[0] + 53
                 geo(c, left, yy(y), b, h)
             selected.append(c)
-        if n == 16 and low in [570, 1049, 1869]:
-            guard = deepcopy(by["c47" if low == 1869 else "c42"])
-            frame_id = "c5" if low == 1869 else "c2"
+        if n == 16 and low == 570:
+            guard = deepcopy(by["c42"])
+            frame_id = "c2"
             f = next(c for c in selected if cid(c) == frame_id)
             gx, gy, _, _ = dims(f)
             _, _, bw, bh = dims(guard)
@@ -244,25 +239,20 @@ def seq(n, bounds, titles):
 
 seq(
     16,
-    [95, 570, 1049, 1478, 1869, 2318],
+    [95, 570, 1478, 2318],
     [
         "Запрос запуска и проверка доступности",
-        "Подготовка среды по виду практикума",
-        "Активация сессии и подключение интерфейса",
-        "Приостановка сессии",
-        "Возобновление сессии",
+        "Подготовка среды и активация сессии",
+        "Приостановка и возобновление сессии",
     ],
 )
 seq(
     17,
-    [98, 416, 710, 1062, 1410, 1686, 2044],
+    [98, 710, 1410, 2044],
     [
-        "Ручная и автоматическая отправка",
-        "Сбор журнала и переход к проверке",
-        "Выполнение проверок и расчёт балла",
-        "Обновление профиля и рекомендаций",
-        "Запись протокола и очистка среды",
-        "Уведомление и получение результата",
+        "Отправка и переход к проверке",
+        "Проверки, оценка и профиль навыков",
+        "Протокол, очистка среды и получение результата",
     ],
 )
 
@@ -318,10 +308,12 @@ def er(title, lists):
         for row in rows:
             _, _, _, ht = dims(row)
             # Preserve the literal text and allow the long attribute lists to wrap.
-            leng = len(re.sub("<[^>]+>", "", row.get("value", "")))
-            ht = max(ht, 18 * math.ceil(leng / 32))
+            field = re.sub("<[^>]+>", "", row.get("value", ""))
+            lines = textwrap.wrap(field, width=31 if k == "user" else 26)
+            ht = max(ht, 19 * len(lines) + 3)
             geo(row, 0, cy, bw, ht)
             cy += ht
+            style(row, spacingLeft=2, spacingRight=1)
             children.append(row)
         geo(c, x, y, bw, cy)
     if not edges:
@@ -341,151 +333,10 @@ def er(title, lists):
     page(32, title, selected)
 
 
-er("Учётные записи, роли и профиль навыков", "role user ur rt sk us")
-er("Области, шаблоны и зависимости навыков", "dom tt sk sr ts tpl")
-er("Назначения, запуски и принятые решения", "user tpl asg run ses acc")
-er("Сессия, события и результаты", "ses ev hint vr rep acc")
+er("Пользователи, навыки и шаблоны", "role user ur rt sk us dom tt sr ts tpl")
+er("Назначения, сессии и результаты", "user tpl asg run ses acc ev hint vr rep")
 er("Эксплуатация и безопасность", "llmp llms sp al se ag")
 
-
-def ui(title, ids, notes=False):
-    orig = cells(30)
-    origby = {cid(c): c for c in orig}
-    verts = {k: deepcopy(origby[k]) for k in ids}
-    parts = []
-    for k, c in verts.items():
-        if k == "login":
-            geo(c, 0, 0, 160, 49)
-            continue
-        idx = orig.index(origby[k])
-        rows = [deepcopy(z) for z in orig[idx + 1 : idx + 4]]
-        # Native screen cards consist of three separate rectangles and one invisible edge anchor.
-        bw = 184
-        heights = [20, 52, 19]
-        y = 0
-        for comp, h in zip(rows, heights):
-            geo(comp, 0, y, bw, h)
-            y += h
-        geo(c, 0, 0, bw, y)
-        parts.append((k, rows))
-    edges = [
-        deepcopy(c)
-        for c in orig
-        if c.get("source") in verts and c.get("target") in verts
-    ]
-    width, height = elk_layout(verts, edges, ["RIGHT", "DOWN"])
-    for k, rows in parts:
-        x, y, _, _ = dims(verts[k])
-        for c in rows:
-            _, cy, b, h = dims(c)
-            geo(c, x, y + cy, b, h)
-    other = []
-    if notes:
-        c = deepcopy(origby["x_109"])
-        geo(c, 5, height + 6, width - 10, 54)
-        other.append(c)
-    page(
-        30,
-        title,
-        edges + list(verts.values()) + [c for k, array in parts for c in array] + other,
-    )
-
-
-ui(
-    "Вход и главное меню по ролям",
-    ["login", "root", *["r" + str(i) for i in range(5)]],
-    True,
-)
-ui("Экраны обучающегося", ["r0", *["n" + str(i) for i in range(6, 14)]])
-ui(
-    "Экраны преподавателя и методиста",
-    ["r1", "r2", *["n" + str(i) for i in range(14, 22)]],
-)
-ui("Экраны администрирования", ["r3", "r4", *["n" + str(i) for i in range(22, 27)]])
-
-
-def deploy(title, positions, paths, frame, stack=False, note=False):
-    orig = cells(39)
-    by = {cid(c): deepcopy(c) for c in orig}
-    selected = {"x_1", "x_2", *positions}
-    for k, box in positions.items():
-        geo(by[k], *box)
-    geo(by["x_1"], *frame)
-    fx, fy, fw, fh = frame
-    geo(by["x_2"], fx + 8, fy + 4, fw - 16, 35)
-    if stack:
-        x, y, b, h = positions["env"]
-        for k, delta in [("x_3", 9), ("x_4", 5)]:
-            geo(by[k], x + delta, y + delta, b, h)
-            selected.add(k)
-    if note:
-        geo(by["x_5"], fx + 8, fy + fh - 45, fw - 16, 43)
-        selected.add("x_5")
-    for num, (pts, box) in paths.items():
-        eid = "x_" + str(num)
-        lid = "x_" + str(num + 1)
-        route(by[eid], pts, by)
-        geo(by[lid], *box)
-        selected.update([eid, lid])
-    page(39, title, [by[cid(c)] for c in orig if cid(c) in selected])
-
-
-deploy(
-    "Точка входа, прикладной сервер и база данных",
-    {
-        "br": (12, 62, 155, 80),
-        "mon": (12, 196, 155, 70),
-        "fe": (236, 60, 220, 127),
-        "be": (514, 60, 210, 127),
-        "db": (514, 275, 210, 85),
-    },
-    {
-        6: ([(167, 98), (236, 98)], (167, 67, 68, 30)),
-        26: ([(167, 228), (205, 228), (205, 156), (236, 156)], (102, 269, 110, 34)),
-        8: ([(456, 126), (514, 126)], (448, 95, 74, 29)),
-        10: ([(619, 187), (619, 275)], (623, 217, 85, 20)),
-    },
-    (225, 5, 510, 367),
-)
-deploy(
-    "Учебные среды, хранение и резервное копирование",
-    {
-        "be": (20, 65, 210, 140),
-        "dock": (298, 95, 146, 70),
-        "env": (510, 62, 218, 145),
-        "db": (20, 269, 210, 91),
-        "bak": (300, 276, 190, 76),
-    },
-    {
-        10: ([(124, 205), (124, 269)], (129, 224, 85, 22)),
-        20: ([(230, 131), (298, 131)], (223, 87, 84, 39)),
-        22: ([(444, 133), (510, 133)], (442, 99, 71, 31)),
-        24: ([(300, 314), (230, 314)], (231, 286, 67, 22)),
-    },
-    (8, 4, 743, 409),
-    True,
-    True,
-)
-deploy(
-    "Модели и внешние поставщики",
-    {
-        "be": (26, 127, 225, 130),
-        "g2g": (341, 67, 189, 108),
-        "oll": (341, 270, 189, 98),
-        "giga": (624, 74, 137, 83),
-        "oai": (624, 215, 137, 113),
-    },
-    {
-        12: ([(251, 160), (286, 160), (286, 122), (341, 122)], (258, 88, 83, 19)),
-        14: ([(530, 120), (624, 120)], (529, 76, 93, 39)),
-        16: (
-            [(251, 218), (280, 218), (280, 224), (568, 224), (568, 266), (624, 266)],
-            (522, 226, 99, 36),
-        ),
-        18: ([(151, 257), (151, 317), (341, 317)], (198, 290, 97, 22)),
-    },
-    (8, 4, 535, 385),
-)
 for n in src:
     missing = {cid(c) for c in cells(n)} - coverage[n]
     assert not missing, (n, missing)

@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="MASSO generator" version="24.0.0">
+  <diagram id="fig27_c4_container" name="fig27_c4_container">
+    <mxGraphModel dx="2000" dy="1060" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2000" pageHeight="1060" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="x_1" value="" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1;align=center;verticalAlign=middle;spacing=4;dashed=1;dashPattern=4 3;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="114.433" y="0.000" width="480.619" height="368.586" as="geometry" />
+        </mxCell>
+        <mxCell id="x_2" value="МАССО [Программная система]" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontColor=#000000;align=left;verticalAlign=middle;fontStyle=0;fontSize=12;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="290.412" y="342.101" width="230.577" height="23.788" as="geometry" />
+        </mxCell>
+        <mxCell id="x_3" value="" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="32.041" y="8.990" width="12.206" height="20.677" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="&lt;b&gt;&lt;span&gt;Пользователи&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Пользователь]&lt;/span&gt;&lt;br&gt;&lt;span&gt;обучающийся, преподаватель, методист, администратор, системный администратор&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;fontSize=6.75;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="-1.000" y="30.465" width="77.289" height="69.939" as="geometry" />
+        </mxCell>
+        <mxCell id="fe" value="&lt;b&gt;&lt;span&gt;Frontend&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Контейнер: nginx 1.27; React 19, TypeScript, Vite]&lt;/span&gt;&lt;br&gt;&lt;span&gt;SPA ролей, веб-терминал xterm.js, редактор кода CodeMirror 6; прокси /api, /ws, /metrics&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;fontSize=10.5;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="116.691" y="11.970" width="143.691" height="92.929" as="geometry" />
+        </mxCell>
+        <mxCell id="be" value="&lt;b&gt;&lt;span&gt;Backend/API&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Контейнер: Python 3.13, FastAPI, uvicorn]&lt;/span&gt;&lt;br&gt;&lt;span&gt;REST /api и WebSocket /ws; агенты LangGraph, LLM Gateway, Sandbox Manager, Verification Engine, запуск кода; фоновый worker — задача asyncio того же процесса&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;fontSize=9.25;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="319.412" y="7.475" width="154.577" height="97.424" as="geometry" />
+        </mxCell>
+        <mxCell id="g2g" value="&lt;b&gt;&lt;span&gt;gpt2giga&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Контейнер, профиль gigachat]&lt;/span&gt;&lt;br&gt;&lt;span&gt;OpenAI-совместимый адаптер GigaChat; порт не публикуется&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;fontSize=7.5;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="502.505" y="11.970" width="78.289" height="88.434" as="geometry" />
+        </mxCell>
+        <mxCell id="env" value="&lt;b&gt;&lt;span&gt;Учебные среды&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Контейнеры: образ masso/webstack]&lt;/span&gt;&lt;br&gt;&lt;span&gt;учебный сервер сессии (nginx, store-api, PostgreSQL); одноразовые контейнеры запуска кода и валидации; сеть отключена&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;fontSize=9.75;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="114.691" y="160.303" width="159.691" height="97.424" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="&lt;b&gt;&lt;span&gt;PostgreSQL&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Контейнер: PostgreSQL 18 + pgvector]&lt;/span&gt;&lt;br&gt;&lt;span&gt;Пользователи, граф компетенций с теорией, сценарии, сессии, цифровой след, отчёты, журналы&lt;/span&gt;" style="shape=cylinder3;html=1;boundedLbl=1;backgroundOutline=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;size=6.29;fontSize=7.5;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="320.412" y="170.808" width="122.062" height="76.414" as="geometry" />
+        </mxCell>
+        <mxCell id="oll" value="&lt;b&gt;&lt;span&gt;Ollama&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Контейнер, профиль llm, опционально]&lt;/span&gt;&lt;br&gt;&lt;span&gt;локальная модель и эмбеддинги&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;dashed=1;dashPattern=4 3;fontSize=12;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="488.505" y="164.303" width="106.289" height="93.424" as="geometry" />
+        </mxCell>
+        <mxCell id="giga" value="&lt;b&gt;&lt;span&gt;GigaChat API&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Внешняя система]&lt;/span&gt;&lt;br&gt;&lt;span&gt;облачная модель Сбера&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;dashed=1;dashPattern=4 3;fontSize=12;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="624.567" y="11.970" width="116.433" height="88.434" as="geometry" />
+        </mxCell>
+        <mxCell id="oai" value="&lt;b&gt;&lt;span&gt;Внешний LLM-провайдер&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Внешняя система, опционально]&lt;/span&gt;&lt;br&gt;&lt;span&gt;иной OpenAI-совместимый API&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;dashed=1;dashPattern=4 3;fontSize=10.5;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="610.567" y="103.879" width="130.433" height="72.939" as="geometry" />
+        </mxCell>
+        <mxCell id="mon" value="&lt;b&gt;&lt;span&gt;Система мониторинга&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Внешняя система, опционально]&lt;/span&gt;&lt;br&gt;&lt;span&gt;мониторинг организации&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;dashed=1;dashPattern=4 3;fontSize=12;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="610.567" y="254.697" width="130.433" height="83.939" as="geometry" />
+        </mxCell>
+        <mxCell id="dock" value="&lt;b&gt;&lt;span&gt;Docker Engine&lt;/span&gt;&lt;/b&gt;&lt;br&gt;&lt;span&gt;[Внешняя система: сервис ОС стенда]&lt;/span&gt;&lt;br&gt;&lt;span&gt;API контейнеров (/var/run/docker.sock)&lt;/span&gt;" style="rounded=1;arcSize=6;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontFamily=Times New Roman;fontColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;dashed=1;dashPattern=4 3;fontSize=10.25;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="114.691" y="380.556" width="159.691" height="65.444" as="geometry" />
+        </mxCell>
+        <mxCell id="x_4" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;" edge="1" parent="1" source="users" target="fe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_5" value="HTTPS/WSS" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontColor=#000000;align=center;verticalAlign=middle;fontStyle=0;labelBackgroundColor=#FFFFFF;fontSize=6.0;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="77.052" y="37.523" width="36.619" height="19.641" as="geometry" />
+        </mxCell>
+        <mxCell id="x_6" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitX=1.0000;exitY=0.4643;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;" edge="1" parent="1" source="fe" target="be">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_7" value="/api [HTTP], /ws [WebSocket]" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontColor=#000000;align=center;verticalAlign=middle;fontStyle=0;labelBackgroundColor=#FFFFFF;fontSize=9.25;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="263.196" y="31.995" width="53.402" height="48.384" as="geometry" />
+        </mxCell>
+        <mxCell id="x_8" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitX=0.4000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;" edge="1" parent="1" source="be" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_9" value="SQL [asyncpg]" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontColor=#000000;align=center;verticalAlign=middle;fontStyle=0;labelBackgroundColor=#FFFFFF;fontSize=12;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="335.371" y="117.533" width="92.144" height="25.641" as="geometry" />
+        </mxCell>
+        <mxCell id="x_10" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitX=1.0000;exitY=0.3333;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.3077;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;" edge="1" parent="1" source="be" target="g2g">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_11" value="HTTP" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontColor=#000000;align=center;verticalAlign=middle;fontStyle=0;labelBackgroundColor=#FFFFFF;fontSize=7.5;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="476.804" y="24.937" width="22.887" height="19.641" as="geometry" />
+        </mxCell>
+        <mxCell id="x_12" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;" edge="1" parent="1" source="g2g" target="giga">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_13" value="HTTPS, OAuth" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontColor=#000000;align=center;verticalAlign=middle;fontStyle=0;labelBackgroundColor=#FFFFFF;fontSize=7.25;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="581.701" y="35.725" width="41.959" height="19.641" as="geometry" />
+        </mxCell>
+        <mxCell id="x_14" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitX=1.0000;exitY=0.8333;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;" edge="1" parent="1" source="be" target="oai">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="488.247" y="78.662" />
+              <mxPoint x="488.247" y="134.848" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_15" value="HTTPS, проверка сертификата" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontColor=#000000;align=center;verticalAlign=middle;fontStyle=0;labelBackgroundColor=#FFFFFF;fontSize=12;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="489.299" y="110.657" width="118.216" height="39.384" as="geometry" />
+        </mxCell>
+        <mxCell id="x_16" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitX=0.9250;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;" edge="1" parent="1" source="be" target="oll">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="461.546" y="157.323" />
+              <mxPoint x="541.649" y="157.323" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_17" value="HTTP :11434" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontColor=#000000;align=center;verticalAlign=middle;fontStyle=0;labelBackgroundColor=#FFFFFF;fontSize=12;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="453.340" y="148.503" width="97.330" height="17.641" as="geometry" />
+        </mxCell>
+        <mxCell id="x_18" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.8750;entryY=1.0000;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;" edge="1" parent="1" source="mon" target="be">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="453.918" y="296.667" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_19" value="GET /api/health, /metrics [HTTP]" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontColor=#000000;align=center;verticalAlign=middle;fontStyle=0;labelBackgroundColor=#FFFFFF;fontSize=11.0;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="454.691" y="283.846" width="153.103" height="25.641" as="geometry" />
+        </mxCell>
+        <mxCell id="x_20" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitX=0.0000;exitY=0.8667;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;" edge="1" parent="1" source="be" target="dock">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="289.897" y="80.909" />
+              <mxPoint x="289.897" y="420.278" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_21" value="Docker API [unix-сокет]" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontColor=#000000;align=center;verticalAlign=middle;fontStyle=0;labelBackgroundColor=#FFFFFF;fontSize=12;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="243.825" y="299.444" width="92.144" height="39.384" as="geometry" />
+        </mxCell>
+        <mxCell id="x_22" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=10;startArrow=none;endArrow=block;startFill=1;endFill=1;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;endSize=4.2;startSize=4.2;strokeWidth=0.75;" edge="1" parent="1" source="dock" target="env">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_23" value="запускает, exec: терминал, сбои, проверки" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontColor=#000000;align=center;verticalAlign=middle;fontStyle=0;labelBackgroundColor=#FFFFFF;fontSize=12;spacing=0;spacingLeft=1;spacingRight=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="116.113" y="294.949" width="124.845" height="48.384" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
