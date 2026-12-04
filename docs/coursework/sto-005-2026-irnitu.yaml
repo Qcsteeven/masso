@@ -1,0 +1,51 @@
+id: sto-005-2026-irnitu
+name: ИРНИТУ СТО 005-2026 — пояснительная записка МАССО
+version: "1.0"
+based_on:
+  - СТО 005-2026 ИРНИТУ
+  - Памятка по проектированию АСОИУ
+
+styles:
+  page:
+    size: A4
+    margins_mm: {top: 15, right: 10, bottom: 20, left: 30}
+  body:
+    font: Times New Roman
+    size_pt: 14
+    line_spacing: 1.0
+    first_line_indent_cm: 1.25
+    alignment: justify
+  table:
+    cell_font: Times New Roman
+    cell_size_pt: 14
+    numbering: continuous
+    caption:
+      position: above
+      alignment: left
+      format: "Таблица {num} – {title}"
+  figure:
+    alignment: center
+    numbering: continuous
+    caption:
+      position: below
+      alignment: center
+      format: "Рисунок {num} – {title}"
+
+# T.02–T.05 и S.01 пропущены: парсер путает титульные надписи и служебные
+# абзацы с основным текстом и не распознаёт оформленные локальным стилем
+# структурные заголовки. Эти пункты проверяем по чек-листу.
+# B.06 пропущена: при импорте DOCX парсер отбрасывает кегль ячеек.
+checks:
+  F.01: {enabled: true}
+  F.02: {enabled: true, params: {paper: A4}}
+  T.01: {enabled: true}
+  H.03: {enabled: true}
+  H.08: {enabled: true}
+  B.03: {enabled: true}
+  B.08: {enabled: true}
+  B.09: {enabled: true}
+  B.11: {enabled: true}
+  I.01: {enabled: true}
+  I.03: {enabled: true}
+  I.05: {enabled: true}
+  I.06: {enabled: true}
